@@ -18,5 +18,7 @@ First thing's first, you're going to need one of Slack's auth tokens. Once you d
 
     SlackSocketClient client = new SlackSocketClient(YOUR_AUTH_TOKEN);
     client.Connect((connected) =>{
-        //This is called once the client has connected to the websocket.
+        //This is called once the client has emitted the RTM start command
+    }, () =>{
+        //This is called once the RTM client has connected to the end point
     });
