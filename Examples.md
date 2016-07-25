@@ -22,3 +22,7 @@ First thing's first, you're going to need one of Slack's auth tokens. Once you d
     }, () =>{
         //This is called once the RTM client has connected to the end point
     });
+    client.OnMessageReceived += (message) =>
+    {
+        //Handle each message as you receive them
+    };
