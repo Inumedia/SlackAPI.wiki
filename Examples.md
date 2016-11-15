@@ -12,6 +12,8 @@
         );
     }, YOUR_EMAIL_HERE);
 
+Alternately, see https://github.com/Inumedia/SlackAPI/tree/master/SlackApi.Console for an example project using OAuth.
+
 # Creating a SlackSocketClient instance
 
 First thing's first, you're going to need one of Slack's auth tokens. Once you do that, connecting is as easy as:
