@@ -14,7 +14,7 @@ SlackClient.StartAuth((authStartResponse) =>{
 }, YOUR_EMAIL_HERE);
 ```
 
-Alternately, see https://github.com/Inumedia/SlackAPI/tree/master/SlackApi.Console for an example project using OAuth.
+Alternately, see https://github.com/Inumedia/SlackAPI/tree/master/SlackAPI.Console for an example project using OAuth.
 
 # Creating a SlackSocketClient instance
 
