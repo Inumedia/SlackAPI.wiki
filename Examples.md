@@ -43,7 +43,7 @@ You need a connected client first, cfr. above.
 ```c#
 client.GetChannelList((clr) => { Console.WriteLine("got channels");  });
 var c = client.Channels.Find(x => x.name.Equals("general"));
-client.SendMessage((mr) => Console.WriteLine("sent message to general!"), c.id, "Hello general world");
+client.PostMessage((mr) => Console.WriteLine("sent message to general!"), c.id, "Hello general world");
 ```
 
 # Sending a message to a user (direct message)
@@ -54,5 +54,5 @@ Same here, client should be connected first.
 client.GetUserList((ulr) => { Console.WriteLine("got users"); });
 var user = client.Users.Find(x => x.name.Equals("slackbot")); // you can replace slackbot with everyone else here
 var dmchannel = client.DirectMessages.Find(x => x.user.Equals(user.id));
-client.SendMessage((mr) => Console.WriteLine("sent! to " + dmchannel.id), dmchannel.id, "I don't know you yet!");
+client.PostMessage((mr) => Console.WriteLine("sent! to " + dmchannel.id), dmchannel.id, "I don't know you yet!");
 ```
