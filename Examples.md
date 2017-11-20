@@ -56,3 +56,6 @@ var user = client.Users.Find(x => x.name.Equals("slackbot")); // you can replace
 var dmchannel = client.DirectMessages.Find(x => x.user.Equals(user.id));
 client.PostMessage((mr) => Console.WriteLine("sent! to " + dmchannel.id), dmchannel.id, "I don't know you yet!");
 ```
+
+# Async
+An async version of the client is available from `SlackAPI.SlackTaskClient`
