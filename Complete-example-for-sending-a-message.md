@@ -25,7 +25,7 @@ namespace TestingSlackAPI
         public async Task Run()
         {
             // instantiate a new Slack Client by provding a token
-            var token = "xoxp-17406465008-17405751586-478825679506-9073f37ff290ea54c997276154e9dad1";
+            var token = "xoxp-YOUR-TOKEN";
             var client = new SlackTaskClient(token);
 
             // send simple message to channel and wait for the call to complete
