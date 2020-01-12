@@ -1,26 +1,39 @@
-# Pragmatically getting your auth token from your email and password credentials
+## Configuring an app on Slack and retrieving an OAuth token for your application
 
-```C#
-SlackClient.StartAuth((authStartResponse) =>{
-    // Here authStartResponse has a field ('users') containing a list of teams you have access to.
-    SlackClient.AuthSignin(
-        (authSigninResponse) =>{
-            //Here, authSigninResponse contains a field 'token' which is your valid authentication token.
-        }, 
-        authStartResponse.users[0].user_id, 
-        authStartResponse.users[1].team_id, 
-        YOUR_PASSWORD_HERE
-    );
-}, YOUR_EMAIL_HERE);
+1. Goto https://api.slack.com/apps
+2. Click "Create New App"
+3. Give the app a name and assign it to a workspace
+4. Click "OAuth & Permissions" (In the left menu)
+5. Under "Scopes" click "Add an OAuth Scope" and select your desired permissions (for example chat:write:bot)
+6. At the top of the page, click "Install App to Workspace"
+7. Click Allow
+8. Copy the generated "OAuth Access Token". This is the token you need to pass into the Slack Client.
+
+## Posting your first message
+
+```csharp
+public static async Task Main(string[] args)
+{
+  const string TOKEN = "YOUR TOKEN HERE";  // token from last step in section above
+  var slackClient = new SlackTaskClient(TOKEN);
+
+  var response = await slackClient.PostMessageAsync("#general", "hello world");
+}
 ```
 
-Alternately, see https://github.com/Inumedia/SlackAPI/tree/master/SlackAPI.Console for an example project using OAuth.
+## Retrieving access token for a specific user
+To generate access tokens for the users, your first need to create and configure an app with a proper OAuth Redirect Url, redirect the user to the URL created by the `SlackClientHelpers.GetAuthorizeUri` method and requesting the access token by calling `SlackClientHelpers.GetAccessToken` when your redirect page is called.
 
-# Creating a SlackSocketClient instance
+You can check the following links for reference:
+- https://github.com/Inumedia/SlackAPI/blob/master/SlackAPI.Tests/UserUIInteraction.cs (the redirect Url is configured to http://localhost)
+- https://github.com/gpailler/Luxa4Slack/blob/master/Luxa4Slack/OAuthHelper.cs
+https://github.com/gpailler/Luxa4Slack/blob/master/Luxa4Slack.OAuth.AzureFunctions/RedirectFunction.cs
+
+## Creating a SlackSocketClient instance
 
 First thing's first, you're going to need one of Slack's auth tokens. Once you do that, connecting is as easy as:
 
-```c#
+```csharp
 ManualResetEventSlim clientReady = new ManualResetEventSlim(false);
 SlackSocketClient client = new SlackSocketClient(YOUR_AUTH_TOKEN);
 client.Connect((connected) =>{
@@ -36,26 +49,26 @@ client.OnMessageReceived += (message) =>
 clientReady.Wait();
 ```                
 
-# Sending a message to a channel
+## Sending a message to a channel
 
 You need a connected client first, cfr. above.
 
-```c#
+```csharp
 client.GetChannelList((clr) => { Console.WriteLine("got channels");  });
 var c = client.Channels.Find(x => x.name.Equals("general"));
 client.PostMessage((mr) => Console.WriteLine("sent message to general!"), c.id, "Hello general world");
 ```
 
-# Sending a message to a user (direct message)
+## Sending a message to a user (direct message)
 
 Same here, client should be connected first.
 
-```c#
+```csharp
 client.GetUserList((ulr) => { Console.WriteLine("got users"); });
 var user = client.Users.Find(x => x.name.Equals("slackbot")); // you can replace slackbot with everyone else here
 var dmchannel = client.DirectMessages.Find(x => x.user.Equals(user.id));
 client.PostMessage((mr) => Console.WriteLine("sent! to " + dmchannel.id), dmchannel.id, "I don't know you yet!");
 ```
 
-# Async
+## Async
 An async version of the client is available from `SlackAPI.SlackTaskClient`
