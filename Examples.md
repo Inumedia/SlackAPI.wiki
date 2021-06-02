@@ -6,7 +6,7 @@ First, [install NuGet](https://docs.microsoft.com/en-gb/nuget/install-nuget-clie
 # dotnet cli
 $ dotnet add package SlackAPI
 
-# alternatively, package manager
+# alternatively, use a package manager
 $ Install-Package SlackAPI
 ```
 
