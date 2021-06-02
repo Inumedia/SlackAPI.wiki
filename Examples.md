@@ -1,3 +1,15 @@
+## How can I get it?
+
+First, [install NuGet](https://docs.microsoft.com/en-gb/nuget/install-nuget-client-tools). Then, install [SlackAPI](https://www.nuget.org/packages/SlackAPI/) from the package manager console:
+
+```bash
+# dotnet cli
+$ dotnet add package SlackAPI
+
+# alternatively, package manager
+$ Install-Package SlackAPI
+```
+
 ## Configuring an app on Slack and retrieving an OAuth token for your application
 
 1. Goto https://api.slack.com/apps
